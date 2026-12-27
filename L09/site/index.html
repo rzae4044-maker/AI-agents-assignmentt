@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הסוכן שלי</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      background: #f4f6f8;
+      color: #1d2733;
+      line-height: 1.6;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    h1, h2 { margin: 0.25rem 0 0.5rem; }
+    .menu { list-style: none; margin: 0; padding: 0; }
+    .menu li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e3e8ee;
+    }
+    .menu li:last-child { border-bottom: 0; }
+    .name { font-weight: bold; min-width: 5rem; }
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      background: #1f6feb;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>הסוכן שלי</h1>
+
+    <section>
+      <p><strong>כינוי:</strong> Rzae</p>
+      <p><strong>התחום שלי:</strong> סטטיסטיקה</p>
+    </section>
+
+    <section>
+      <h2>מה הסוכן העתידי שלי יעשה</h2>
+      <p>הוא יקבל קובץ נתונים ושאלת מחקר, יציע את המבחן הסטטיסטי המתאים ויסביר את התוצאה בפשטות.</p>
+    </section>
+
+    <section>
+      <h2>3 כלים שהוא צריך</h2>
+      <ol>
+        <li>קורא קבצי נתונים (CSV ו-Excel).</li>
+        <li>הרצת קוד Python לבדיקת הנחות ולביצוע מבחנים סטטיסטיים.</li>
+        <li>מודל שפה שמבין את שאלת המחקר ומסביר את התוצאה במילים פשוטות.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>תפריט</h2>
+      <ul class="menu">
+        <li>
+          <span class="name">שקשוקה</span>
+          <button type="button" data-dish="1">האם יש בזה אגוזים?</button>
+          <span class="answer" aria-live="polite"></span>
+        </li>
+        <li>
+          <span class="name">בקלאווה</span>
+          <button type="button" data-dish="2">האם יש בזה אגוזים?</button>
+          <span class="answer" aria-live="polite"></span>
+        </li>
+        <li>
+          <span class="name">חומוס</span>
+          <button type="button" data-dish="3">האם יש בזה אגוזים?</button>
+          <span class="answer" aria-live="polite"></span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const WORKER = "https://chef-kitchen.rzae4044.workers.dev/";
+
+    document.querySelectorAll("button[data-dish]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const answer = button.parentElement.querySelector(".answer");
+        button.disabled = true;
+        answer.textContent = "בודק...";
+        try {
+          const response = await fetch(WORKER + "?dish=" + button.dataset.dish);
+          const data = await response.json();
+          answer.textContent = data.answer || data.error;
+        } catch {
+          answer.textContent = "שגיאה בחיבור לשף. נסו שוב.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
