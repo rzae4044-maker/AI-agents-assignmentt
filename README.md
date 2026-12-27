@@ -24,7 +24,7 @@ The Worker plays a restaurant chef. `?dish=1`, `2` or `3` returns the dish name,
 
 ### What I would never expose
 
-I would never expose my webcam, because a stranger could watch me at home.
+I would never expose the folder with my personal files and saved passwords, because anyone with the link could copy them and get into my accounts, even after I close the tunnel.
 
 ### Screenshots
 

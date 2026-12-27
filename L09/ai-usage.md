@@ -1,8 +1,14 @@
 # AI usage
 
-I used Claude Code (Claude Sonnet 5.6) for this exercise.
+I used Claude for this exercise, in two places: a separate chat and Claude Code (Claude Sonnet 5.6).
 
-## What the AI did
+## What Claude did in the separate chat
+
+- Wrote the main prompt (see [PROMPTS.md](PROMPTS.md)) and the "never expose" sentence, based on the lesson slides.
+- Guided me through the steps.
+- Suggested the idea for the agent.
+
+## What Claude Code did
 
 - Cloned the repo and worked in the `L09` folder.
 - Downloaded `cloudflared.exe` from the latest release and checked its SHA-256.
@@ -16,11 +22,10 @@ I used Claude Code (Claude Sonnet 5.6) for this exercise.
 
 ## What I did
 
-- Wrote the instructions and the order of the steps (see [PROMPTS.md](PROMPTS.md)).
-- Approved the Cloudflare login in the browser.
-- Took the five screenshots on my phone and put them in `screens`.
-- Wrote the sentence about what I would never expose.
+- Ran the prompts and approved the steps, including the Cloudflare login in the browser.
+- Tested the site on my phone.
+- Took the five screenshots and put them in `screens`.
 
 ## Note
 
-The `npx` error in the README is from my own description. The AI used `npx.cmd` from the start, so it did not reproduce the error.
+The `npx` error in the README comes from the description in the main prompt. Claude Code used `npx.cmd` from the start, so it did not reproduce the error.
