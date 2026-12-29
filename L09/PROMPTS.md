@@ -38,3 +38,9 @@ done. My sentence: I would never expose my webcam, because a stranger could watc
 In README.md, replace the "What I would never expose" sentence with: "I would never expose the folder with my personal files and saved passwords, because anyone with the link could copy them and get into my accounts, even after I close the tunnel."
 In L09/ai-usage.md, correct this: the main prompt and the "never expose" sentence were written by Claude in a separate chat, based on the lesson slides. That chat also guided me through the steps and suggested the idea for the agent. I ran the prompts, approved the steps, tested the site on my phone and took the screenshots. Add this message to PROMPTS.md with the current hour, then commit and push.
 ````
+
+## 10:09
+
+````text
+In README.md, add three short sections to the L09 part, in simple English: "How it works" (site, Worker, JSON, CORS, tunnel), "Analysis" (hosting vs tunnel: address, availability, security, based on what happened in this exercise) and "Insights" (what this exercise shows). Use only facts from this repo and do not invent experiences. Update ai-usage.md to say you wrote these sections, add this prompt to PROMPTS.md with the current hour, then show me the text before you commit and push.
+````

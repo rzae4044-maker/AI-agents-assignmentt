@@ -18,6 +18,7 @@ I used Claude for this exercise, in two places: a separate chat and Claude Code 
 - Deployed the Worker and the site with wrangler and tested the live addresses.
 - Started the local server and the tunnel, and later closed them.
 - Renamed my screenshots and wrote this file, the README section and the prompt log.
+- Wrote the "How it works", "Analysis" and "Insights" sections in the README.
 - Committed and pushed to GitHub.
 
 ## What I did
